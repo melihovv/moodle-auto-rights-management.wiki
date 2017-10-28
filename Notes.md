@@ -48,6 +48,17 @@ Allow and prevent will cancel each other out if set for the same capability at
 the same context level. If this happens, we refer to the previous context  
 level to determine the permission for the capability.
 
+## Permission evaluation algorithm
+
+1. find all roles with given capability used in definition or override
+2. evaluate permissions in given context for each role separately (going  
+from bottom to top in context tree, first found wins unless there is a   
+CAP_PROHIBIT on any level above)
+3. user has capability if he/she has at least one role which evaluated to  
+CAP_ALLOW and at the same time no role which was evaluated to CAP_PROHIBIT
+
+![image](https://user-images.githubusercontent.com/8608721/32138706-3050ebc6-bc40-11e7-94c9-94c508e5a06b.png)
+
 # Access API
 ```php
 function get_context_instance($contextlevel, $instance = 0, $strictness = IGNORE_MISSING);
