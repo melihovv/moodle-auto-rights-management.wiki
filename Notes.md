@@ -23,11 +23,14 @@ etc.
 
 # Capabilities
 
-Capabilities can have the following permissions:
-* CAP_INHERIT
-* CAP_ALLOW
-* CAP_PREVENT
-* CAP_PROHIBIT
+Capabilities can have the following permissions.
+
+| Permission name | Value |
+|-----------------|-------|
+| CAP_INHERIT     |     0 |  
+| CAP_ALLOW       |     1 |
+| CAP_PREVENT     |    -1 |
+| CAP_PROHIBIT    | -1000 |
 
 If no permission is defined, then the capability permission is inherited from a  
 context that is more general than the current context. If we define different  
